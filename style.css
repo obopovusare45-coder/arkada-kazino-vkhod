@@ -1,4 +1,4 @@
-/* Общие стили */
+/* Общие стили */ 
 * {
     margin: 0;
     padding: 0;
@@ -121,12 +121,11 @@ body {
     font-size: 1.1rem;
 }
 
-/* Hero секция */
+/* Hero секция (обновлённый блок) */
 .hero {
-    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('./hero-bg.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('/hero-bg.png') no-repeat center center / cover;
+    background-color: #1a1a2e; /* fallback */
     height: 100vh;
     display: flex;
     align-items: center;
@@ -134,6 +133,15 @@ body {
     text-align: center;
     color: white;
     margin-top: 80px;
+
+    /* Для десктопа: фиксированный фон */
+    background-attachment: fixed;
+}
+
+@supports (-webkit-overflow-scrolling: touch) {
+    .hero {
+        background-attachment: scroll !important; /* для мобильных Safari */
+    }
 }
 
 .hero-content h1 {
@@ -386,6 +394,11 @@ body {
         display: block;
     }
     
+    .hero {
+        background-attachment: scroll;
+        height: 80vh;
+    }
+    
     .hero-content h1 {
         font-size: 2.5rem;
     }
@@ -479,31 +492,4 @@ em {
     color: #ff6b6b;
     font-style: normal;
     font-weight: 600;
-}
-
-/* Кроссбраузерная совместимость для фона */
-.hero {
-    /* Fallback для старых браузеров */
-    background-color: #1a1a2e;
-    background-image: url('./hero-bg.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center center;
-    
-    /* Современные браузеры */
-    background-attachment: fixed;
-}
-
-/* Для Safari и мобильных устройств */
-@supports (-webkit-appearance: none) {
-    .hero {
-        background-attachment: scroll;
-    }
-}
-
-@media (max-width: 768px) {
-    .hero {
-        background-attachment: scroll;
-        height: 80vh;
-    }
 }
