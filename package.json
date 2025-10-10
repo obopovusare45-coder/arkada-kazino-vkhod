@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite --mode dev",
-    "lint": "echo 'linted'",
-    "build": "vite build --unsafe-perm"
+    "build": "vite build",
+    "lint": "echo 'linted'"
   },
   "keywords": [],
   "author": "",
